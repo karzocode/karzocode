@@ -1,0 +1,44 @@
+name: Generate contribution snake
+
+# Renders the animated snake at the top of the profile README.
+# Output is published to an orphan `output` branch so this repo stays clean.
+# Images used by README.md:
+#   https://raw.githubusercontent.com/karzocode/karzocode/output/github-contribution-grid-snake.svg
+#   https://raw.githubusercontent.com/karzocode/karzocode/output/github-contribution-grid-snake-dark.svg
+
+on:
+  schedule:
+    - cron: "0 1 * * *" # daily
+  workflow_dispatch: # <- run this once after merging, otherwise the snake image 404s
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snake
+  cancel-in-progress: true
+
+jobs:
+  snake:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate snake animation
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: karzocode
+          outputs: |
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+            dist/github-contribution-grid-snake.gif?color_snake=orange&color_dots=#bfd6f6,#8dbdff,#64a1f4,#4b91f1,#3c7dd9
+
+      - name: Push to `output` branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+          keep_files: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
