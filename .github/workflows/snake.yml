@@ -2,14 +2,15 @@ name: Generate contribution snake
 
 # Renders the animated snake at the top of the profile README.
 # Output is published to an orphan `output` branch so this repo stays clean.
-# Images used by README.md:
-#   https://raw.githubusercontent.com/karzocode/karzocode/output/github-contribution-grid-snake.svg
-#   https://raw.githubusercontent.com/karzocode/karzocode/output/github-contribution-grid-snake-dark.svg
+# README.md reads these straight from raw.githubusercontent.com (no GitHub
+# Pages needed):
+#   .../karzocode/karzocode/output/github-contribution-grid-snake.svg
+#   .../karzocode/karzocode/output/github-contribution-grid-snake-dark.svg
 
 on:
   schedule:
     - cron: "0 1 * * *" # daily
-  workflow_dispatch: # <- run this once after merging, otherwise the snake image 404s
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -29,16 +30,20 @@ jobs:
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: karzocode
+          # `svg-only` rejects non-SVG outputs (a .gif line fails the job),
+          # so emit exactly the two files README.md references.
           outputs: |
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
-            dist/github-contribution-grid-snake.gif?color_snake=orange&color_dots=#bfd6f6,#8dbdff,#64a1f4,#4b91f1,#3c7dd9
 
-      - name: Push to `output` branch
-        uses: crazy-max/ghaction-github-pages@v4
-        with:
-          target_branch: output
-          build_dir: dist
-          keep_files: false
+      - name: Push `dist` to the output branch
+        working-directory: dist
+        run: |
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "snake: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:output
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
