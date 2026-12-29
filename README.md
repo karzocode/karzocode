@@ -13,8 +13,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/karzocode"><img src="https://komarev.com/ghpvc/?username=karzocode&style=social&label=views" alt="Profile views" /></a>
-  &nbsp;
   <a href="https://github.com/karzocode?tab=followers"><img src="https://img.shields.io/github/followers/karzocode?style=social&label=follow" alt="Followers" /></a>
   &nbsp;
   <a href="https://karzocode.vercel.app"><img src="https://img.shields.io/badge/karzocode.vercel.app-1A7F37?style=social&logo=vercel&logoColor=1A7F37" alt="Portfolio" /></a>
@@ -62,10 +60,10 @@
 
 <p align="center">
   <a href="https://github.com/karzocode/express-auth-api">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=karzocode&repo=express-auth-api&theme=tokyonight&hide_border=true" width="48.5%" alt="express-auth-api" />
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=karzocode&repo=express-auth-api&theme=tokyonight&hide_border=true&cache_seconds=21600" width="48.5%" alt="express-auth-api" />
   </a>
   <a href="https://github.com/karzocode/Cinema-Ticket-Booking-System">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=karzocode&repo=Cinema-Ticket-Booking-System&theme=tokyonight&hide_border=true" width="48.5%" alt="Cinema Ticket Booking System" />
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=karzocode&repo=Cinema-Ticket-Booking-System&theme=tokyonight&hide_border=true&cache_seconds=21600" width="48.5%" alt="Cinema Ticket Booking System" />
   </a>
 </p>
 
@@ -86,17 +84,13 @@
 ### <img src="assets/icons/stats.svg" width="20" height="20" alt="" /> &nbsp;Stats
 
 <p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=karzocode&theme=tokyonight&no-frame=true&no-bg=true&column=4&margin-w=6&margin-h=6" alt="Trophies" />
+  <img src="https://github-readme-stats.vercel.app/api?username=karzocode&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github&icon_color=58A6FF&cache_seconds=21600" width="48.5%" alt="GitHub stats" />
+  <img src="https://streak-stats.demolab.com?user=karzocode&theme=tokyonight&hide_border=true&date_format=j%20M%5B%20Y%5D&cache_seconds=21600" width="48.5%" alt="Streak" />
 </p>
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=karzocode&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github&icon_color=58A6FF" width="48.5%" alt="GitHub stats" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=karzocode&layout=compact&hide_border=true&theme=tokyonight&langs_count=6" width="48.5%" alt="Top languages" />
-</p>
-
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=karzocode&theme=tokyonight&hide_border=true&date_format=j%20M%5B%20Y%5D" width="48.5%" alt="Streak" />
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=karzocode&theme=tokyonight" width="48.5%" alt="Profile details" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=karzocode&layout=compact&hide_border=true&theme=tokyonight&langs_count=6&cache_seconds=21600" width="48.5%" alt="Top languages" />
+  <img src="https://github-profile-trophy.vercel.app/?username=karzocode&theme=tokyonight&no-frame=true&no-bg=true&column=4&margin-w=6&margin-h=6" width="48.5%" alt="Trophies" />
 </p>
 
 ### <img src="assets/icons/connect.svg" width="20" height="20" alt="" /> &nbsp;Contact
